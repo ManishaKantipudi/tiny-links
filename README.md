@@ -58,7 +58,7 @@ Set `SHORTENER_PUBLIC_BASE_URL` to the public HTTPS API origin and `FRONTEND_ORI
 
 ## GitHub Pages and EC2
 
-The Pages workflow builds the `frontend` directory when changes land on `main`. In the GitHub repository, enable **Settings → Pages → GitHub Actions**, then add the repository variable `VITE_API_BASE_URL` with the public API origin, such as `https://api.your-domain.example`. The workflow derives the Pages base path from the repository name.
+The Pages workflow builds the `frontend` directory when changes land on `main`. It publishes the site only after the repository variable `VITE_API_BASE_URL` is set to the public API origin, such as `https://api.your-domain.example`; until then, the workflow only builds the frontend. The workflow derives the Pages base path from the repository name and enables Pages for GitHub Actions when the API URL is configured.
 
 Run the backend Docker image on EC2 and configure:
 
